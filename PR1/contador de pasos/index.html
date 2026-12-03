@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contador de pasos</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Contador de pasos</h1>
+
+      <div class="indicador">
+        <div id="lienzo"></div>
+        <p id="numeroPasos">0</p>
+      </div>
+
+      <p class="objetivo">Objetivo: 10.000 pasos</p>
+
+      <div class="fila">
+        <button id="botonIniciar">Iniciar</button>
+        <button id="botonDetener">Detener</button>
+      </div>
+      <button id="botonReiniciar" class="secundario">Reiniciar</button>
+
+      <p id="estado">Contador detenido</p>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

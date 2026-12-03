@@ -1,0 +1,102 @@
+/* cargo nunito desde public/fonts para que funcione sin conexión */
+@font-face {
+  font-family: 'Nunito';
+  src: url('/fonts/Nunito-Regular.woff2') format('woff2');
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  src: url('/fonts/Nunito-Bold.woff2') format('woff2');
+  font-weight: 700;
+}
+
+:root {
+  --acento: #1e6fd9;
+  --texto: #222222;
+  --fondo: #f6f7f9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Nunito', sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+main {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+/* pongo el número de pasos encima del canvas */
+.indicador {
+  position: relative;
+  width: 260px;
+  height: 260px;
+}
+
+#numeroPasos {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44px;
+  font-weight: 700;
+}
+
+.objetivo {
+  margin: 0;
+  color: #555555;
+}
+
+.fila {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+button {
+  flex: 1;
+  width: 100%;
+  padding: 14px;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  border: 2px solid var(--acento);
+  border-radius: 8px;
+  background: var(--acento);
+  color: #ffffff;
+}
+
+button:disabled {
+  opacity: 0.4;
+}
+
+button.secundario {
+  background: #ffffff;
+  color: var(--acento);
+}
+
+#estado {
+  margin: 0;
+  font-size: 15px;
+  color: #555555;
+}
