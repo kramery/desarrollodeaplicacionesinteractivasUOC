@@ -1,0 +1,250 @@
+/* cargo nunito desde public/fonts para que funcione sin conexión */
+@font-face {
+  font-family: 'Nunito';
+  src: url('/fonts/Nunito-Regular.woff2') format('woff2');
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  src: url('/fonts/Nunito-Bold.woff2') format('woff2');
+  font-weight: 700;
+}
+
+:root {
+  --acento: #1e6fd9;
+  --texto: #222222;
+  --fondo: #f6f7f9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Nunito', sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+main {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+/* pongo el número de pasos encima del canvas */
+.indicador {
+  position: relative;
+  width: 260px;
+  height: 260px;
+}
+
+#numeroPasos {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44px;
+  font-weight: 700;
+}
+
+.objetivo {
+  margin: 0;
+  color: #555555;
+}
+
+.fila {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+button {
+  flex: 1;
+  width: 100%;
+  padding: 14px;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  border: 2px solid var(--acento);
+  border-radius: 8px;
+  background: var(--acento);
+  color: #ffffff;
+}
+
+button:disabled {
+  opacity: 0.4;
+}
+
+button.secundario {
+  background: #ffffff;
+  color: var(--acento);
+}
+
+#estado {
+  margin: 0;
+  font-size: 15px;
+  color: #555555;
+}
+
+/* separo la sección del tiempo en una tarjeta */
+.tarjeta {
+  width: 100%;
+  padding: 20px 16px;
+  background: #ffffff;
+  border: 1px solid #e1e4e8;
+  border-radius: 12px;
+}
+
+.tarjeta h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.tarjeta h3 {
+  margin: 16px 0 8px;
+  font-size: 17px;
+}
+
+#faltan,
+label {
+  display: block;
+  margin: 0 0 12px;
+  color: #555555;
+}
+
+label {
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  font-family: inherit;
+  font-size: 17px;
+  border: 2px solid #c9ced6;
+  border-radius: 8px;
+}
+
+#buscador button {
+  flex: 0 0 auto;
+  width: auto;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* dibujo un giro sencillo mientras se consulta */
+#cargando::before {
+  content: '';
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+  vertical-align: -3px;
+  border: 3px solid #e1e4e8;
+  border-top-color: var(--acento);
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#aviso {
+  margin: 12px 0 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: #fdecea;
+  color: #8a1c13;
+}
+
+ul,
+ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#ciudades:not(:empty) {
+  margin-top: 12px;
+}
+
+button.opcion {
+  text-align: left;
+  font-size: 16px;
+  font-weight: 400;
+  background: #ffffff;
+  color: var(--texto);
+  border: 1px solid #c9ced6;
+}
+
+#horas li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  align-items: baseline;
+  padding: 10px 12px;
+  border-left: 6px solid;
+  border-radius: 8px;
+  background: var(--fondo);
+}
+
+.hora {
+  font-size: 20px;
+}
+
+.nota {
+  font-weight: 700;
+}
+
+.detalle {
+  grid-column: 1 / -1;
+  font-size: 14px;
+  color: #555555;
+}
+
+#horas li.buena {
+  border-color: #1e7d34;
+}
+
+#horas li.aceptable {
+  border-color: #a15c00;
+}
+
+#horas li.mala {
+  border-color: #b3261e;
+}
+
+.fuente {
+  margin: 16px 0 0;
+  font-size: 13px;
+  color: #555555;
+}
+
+.fuente a {
+  color: var(--acento);
+}

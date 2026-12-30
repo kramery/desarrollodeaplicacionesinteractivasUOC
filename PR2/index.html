@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contador de pasos</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Contador de pasos</h1>
+
+      <div class="indicador">
+        <div id="lienzo"></div>
+        <p id="numeroPasos">0</p>
+      </div>
+
+      <p class="objetivo">Objetivo: 10.000 pasos</p>
+
+      <div class="fila">
+        <button id="botonIniciar">Iniciar</button>
+        <button id="botonDetener">Detener</button>
+      </div>
+      <button id="botonReiniciar" class="secundario">Reiniciar</button>
+
+      <p id="estado">Contador detenido</p>
+
+      <section class="tarjeta" aria-labelledby="tituloClima">
+        <h2 id="tituloClima">¿Cuándo salgo a caminar?</h2>
+        <p id="faltan"></p>
+
+        <form id="buscador" novalidate>
+          <label for="ciudad">Tu ciudad o código postal</label>
+          <div class="fila">
+            <input id="ciudad" type="search" placeholder="Por ejemplo, Córdoba" autocomplete="off" enterkeyhint="search" maxlength="80" />
+            <button id="botonBuscar" type="submit">Buscar</button>
+          </div>
+        </form>
+
+        <p id="cargando" role="status" hidden>Consultando el tiempo</p>
+        <p id="aviso" role="alert" hidden></p>
+        <ul id="ciudades"></ul>
+
+        <div id="resultado" hidden>
+          <h3 id="tituloResultado"></h3>
+          <ol id="horas"></ol>
+        </div>
+
+        <p class="fuente">
+          Datos del tiempo de <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0)
+        </p>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

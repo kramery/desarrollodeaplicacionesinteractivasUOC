@@ -1,0 +1,2 @@
+Nunito (Google Fonts), licencia SIL Open Font License 1.1 (ver OFL.txt).
+Archivos tomados del paquete @fontsource/nunito, subconjunto latin, pesos 400 y 700.
